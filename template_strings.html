@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Template String/Literals = penulisan string yang memudahkan mengakses variabel serta menjalankan suatu expression saat berada di dalam string.
+        //Expression = suatu perintah yang bisa menghasilkan sebuah nilai.
+        const foo = "JavaScript";
+        const bar = "React";
+
+        console.log("Belajar " + foo + " dan " + bar); // Belajar JavaScript dan React
+
+        console.log(`Belajar ${foo} dan ${bar}`); // Belajar JavaScript dan React
+
+        //Template String Expression:
+        console.log(`10 tambah 7 adalah ${10 + 7}`); // 10 tambah 7 adalah 17
+
+        //Template String Function:
+        function kuadrat(a) {
+            return a*a;
+        }
+
+        console.log(`5 kuadrat adalah ${kuadrat(5)}`); // 5 kuadrat adalah 25
+        console.log(`11 kuadrat adalah ${kuadrat(11)}`); // 5 kuadrat adalah 121
+    </script>
+</body>
+</html>

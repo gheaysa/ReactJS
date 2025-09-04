@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Conditional Operator/Ternary Operator = operator khusus untuk mempersingkat penulisan kondisi if else sederhana.
+        //If & Else:
+        const user = "Admin";
+        let result = "";
+
+        if (user === "Admin") {
+        result = "Welcome, admin";
+        }
+        else {
+        result = "User not found";
+        }
+
+        console.log(result); // Welcome, admin
+
+        //Conditional Operator:
+        const user1 = "Admin";
+        const result1 = (user1 === "Admin") ? "Welcome, admin" : "User not found";
+
+        console.log(result1); // Welcome, admin
+
+        //Conditonal Operator 2:
+        const input = "100";
+
+        const result2 = Number.isInteger(input) ? "valid" : "invalid";
+        console.log(result1); // invalid
+
+        const result3 = (typeof input === "string") ? "valid" : "invalid";
+        console.log(result3); // valid
+
+        //Conditonal Operator 3:
+        const input1 = "100";
+        const result4 =`<div class="${Number.isInteger(input) ? 'valid' : 'invalid'}">`;
+
+        console.log(result4); // <div class="invalid">
+    </script>
+</body>
+</html>

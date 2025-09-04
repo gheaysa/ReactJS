@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Array dan object destructuring = perintah khusus untuk "membuka" nilai yang tersimpan di dalam sebuah array atau object ke dalam variabel terpisah.
+        //Desctructuring 1:
+        let mahasiswa = ["Andi","Lisa","Eko"];
+        let [a, b, c] = mahasiswa; //perintah array destructuring untuk memindahkan setiap element array mahasiswa ke dalam variabel a, b dan c.
+
+        console.log(a); // Andi
+        console.log(b); // Lisa
+        console.log(c); // Eko
+
+        //Desctructuring 2:
+        let mahasiswa1 = {
+            nama: "Eka",
+            umur: 19,
+            urusan: "Teknik Informatika",
+        };
+
+        let {nama, umur} = mahasiswa1;
+
+        console.log(nama); // Eka
+        console.log(umur); // 19
+        //Untuk object, nama variabel yang dipakai saat proses destructuring harus sama dengan nama property / method yang ingin diambil. 
+        //Sedangkan untuk array, posisi element-lah yang
+
+        //Desctructuring 3:
+        const dataMahasiswa = () => {
+        return {nama1: "Eka", umur1: 19, jurusan: "Teknik Informatika"}
+        }
+
+        let {nama1, umur1} = dataMahasiswa();
+
+        console.log(nama1); // Eka
+        console.log(umur1); // 19
+
+        //Desctructuring 4:
+        const dataMahasiswa1 = () => {
+        return {nama: "Eka", umur: 19, jurusan: "Teknik Informatika"}
+        }
+
+        console.log(namaMahasiswa); // Eka
+        console.log(umurMahasiswa); // 19
+    </script>
+</body>
+</html>

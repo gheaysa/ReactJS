@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Arrow Notation = cara penulisan singkat untuk membuat fungsi (function).
+        //Normal Function:
+        function kuadrat(a){
+        return a*a;
+        }
+        console.log(kuadrat(5)); // 25
+
+        //Normal Function Const:
+        const kuadrat = function(a){
+        return a*a;
+        }
+        console.log(kuadrat(5)); // 25
+
+        //Arrow Notation 1:
+        const kuadrat = (a) => { //tanda panah untuk memulai block function = "arrow notation".
+        return a*a;
+        }
+        console.log(kuadrat(5)); // 25
+
+        //Arrow Notation 2:
+        const kuadrat = (a) => a*a;
+        console.log(kuadrat(5)); // 25
+
+        //Arrow Notation 3:
+        const kuadrat = a => a*a;
+        console.log(kuadrat(5)); // 25
+
+        //Arrow Notation 4:
+        const generateRandom1 = () => Math.floor(Math.random() * 10) + 1;
+        console.log(generateRandom1()); // 7
+
+        //Arrow Notation 5:
+        const generateRando2m = (start, end) =>
+        Math.floor(Math.random() * (end - start + 1)) + start;
+
+        console.log(generateRandom2(10, 20)); // 14
+
+        //Arrow Notation 6:
+        const generateRandom3 = (start = 1, end = 10) =>
+        Math.floor(Math.random() * (end - start + 1)) + start;
+
+        console.log(generateRandom3()); // 8
+        console.log(generateRandom3(5)); // 6
+        console.log(generateRandom3(10, 20)); // 17
+    </script>
+</body>
+</html>

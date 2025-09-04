@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Spread Operator dipakai untuk "menyebarkan" nilai tipe data yang memiliki banyak element seperti array atau object.
+        //Spread Operator Array:
+        let arr1 = [10, 20, 30];
+        let arr2 = [100, 200, 300]; 
+
+        let arr3 = [...arr1,...arr2] //cara penggunaan spread operator untuk menggabungkan semua element arr1 dan arr2 menjadi array baru.
+        console.log(arr3); // [10, 20, 30, 100, 200, 300]
+
+        let arr4 = [...arr1, 40, 50]
+        console.log(arr4); // [10, 20, 30, 40, 50]
+
+        let arr5 = [30, 40, 50, ...arr1]
+        console.log(arr5); // [30, 40, 50, 10, 20, 30]
+
+        //Spread Operator Object:
+        let mahasiswa = {
+        nama: "Eka",
+        umur: 19,
+        jurusan: "Teknik Informatika"
+        };
+
+        let mahasiswa1 = {
+        ...mahasiswa, //Perintah ini akan "menyebarkan" seluruh property dan juga method (jika ada) milik object mahasiswa.
+        umur: 20,
+        tempatLahir: "Jakarta"
+        }
+
+        console.log(mahasiswa1);
+        // {nama: "Eka", umur: 20, jurusan: "Teknik Informatika",
+        // tempatLahir: "Jakarta"}
+        //Jika pada saat penggabungan terdapat property yang bernama sama, nilai baru akan menimpa nilai lama.
+
+        //Spread Operator Addition 1:
+        let mahasiswa2 = {
+            nama: "Eka",
+            umur: 19,
+            jurusan: "Teknik Informatika"
+            };
+
+        let umur = 20;
+        let tempatLahir = "Jakarta"; 
+
+        let mahasiswa3 = {
+        ...mahasiswa,
+        umur: umur,
+        tempatLahir: tempatLahir //variabel umur dan tempatLahir dipakai sebagai nilai property
+        }
+
+        console.log(mahasiswa3);
+        // {nama: "Eka", umur: 20, jurusan: "Teknik Informatika",
+        // tempatLahir: "Jakarta"}
+
+        //Spread Operator Addition 2:
+        //Menulis nama variabel saja, tidak perlu menulis pasangan nama property dan nilainya:
+        let umur1 = 20;
+        let tempatLahir1 = "Jakarta";
+
+        let mahasiswa4 = {
+            ...mahasiswa,
+            umur,
+            tempatLahir
+        };
+
+        console.log(mahasiswa4);
+    </script>
+</body>
+</html>

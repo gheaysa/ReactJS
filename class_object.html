@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Class:
+        class Laptop {
+            constructor (milik, merk){
+                this.milik = milik
+                this.merk = merk
+            }
+            hidupkanLaptop(){
+                return `Hidupkan laptop ${this.merk} milik ${this.milik}`;
+            } 
+        }  //kode untuk deklarasi class Laptop.
+
+        let laptopRudi = new Laptop("Rudi","Asus");
+        console.log(laptopRudi.merk); // Asus
+        console.log(laptopRudi.milik); // Rudi
+        console.log(laptopRudi.hidupkanLaptop()); // Hidupkan laptop Asus milik Rudi
+
+        //Object 1:
+        let laptopRudi1 = {
+            milik: "Rudi",
+            merk: "Asus",
+        hidupkanLaptop(){
+            return `Hidupkan laptop ${this.merk} milik ${this.milik}`;
+        } //mengakses property dari dalam method,
+        }
+
+        console.log(laptopRudi1.merk); // Asus
+        console.log(laptopRudi1.milik); // Rudi
+        console.log(laptopRudi1.hidupkanLaptop()); // Hidupkan laptop Asus milik Rudi
+
+        //Object 2:
+        //Penulisan method di dalam object juga bisa dibuat dari arrow notation:
+        let laptopRudi2 = {
+            milik: "Rudi",
+            merk: "Asus",
+            hidupkanLaptop : () => `Hidupkan laptop ${this.merk} milik ${this.milik}` //mengisi method object menggunakan arrow notation.
+        } 
+
+        console.log(laptopRudi2.merk); // Asus
+        console.log(laptopRudi2.milik); // Rudi
+        console.log(laptopRudi2.hidupkanLaptop()); // Hidupkan laptop Asus milik Rudi
+
+        //Object This:
+        //Perbedaan penulisan method dengan cara biasa atau memakai arrow notation terkait dengan nilai variabel this:
+        let laptopRud3i = {
+            milik: "Rudi",
+            merk: "Asus",
+            foo () { return this },
+            bar: () => this
+        }
+
+        console.log( laptopRudi3.foo() ); // {milik: "Rudi", merk: "Asus"...
+        console.log( laptopRudi3.bar() ); // Window {window: Window, ...
+
+        //Object Addition:
+        //Property serta method sebuah object bisa ditambah dan dimodifikasi setelah di deklarasikan:
+        let mahasiswa = {
+            nama: "Eka",
+            umur: 19,
+            jurusan: "Teknik Informatika",
+            getInfo() {
+                return `${this.nama} (${this.umur} tahun) dari jurusan ${this.jurusan}`;
+            }
+        } //membuat object mahasiswa
+
+        console.log( mahasiswa );
+        // {nama: "Eka", umur: "19", jurusan: "Teknik Informatika", getInfo: ƒ}
+
+        mahasiswa.umur = 20;
+        mahasiswa.tempatLahir = "Jakarta"; //menukar nilai property umur dan menambah property tempatLahir
+
+        console.log( mahasiswa );
+        // {nama: "Eka", umur: 20, jurusan: "Teknik Informatika",
+        // tempatLahir: "Jakarta", getInfo: ƒ}
+
+        //Object for in:
+        //Perulangan for in untuk mengakses setiap property dan method object.
+        //menggunakan variabel prop untuk menampung nama property / nama method.
+        let mahasiswa = {
+            nama: "Eka",
+            umur: 19,
+            jurusan: "Teknik Informatika",
+        }
+
+        for (prop in mahasiswa) {
+        console.log(`Nilai ${prop} : ${mahasiswa[prop]}`);
+        }
+
+        // Nilai nama : Eka
+        // Nilai umur : 19
+        // Nilai jurusan : Teknik Informatika
+
+        //Object Method:
+        let mahasiswa = {
+            nama: "Eka",
+            umur: 19,
+            jurusan: "Teknik Informatika",
+        }
+
+            console.log ( Object.keys(mahasiswa) ); // ["nama", "umur", "jurusan"]
+            console.log ( Object.values(mahasiswa) ); // ["Eka", 19, "Teknik Informatika"]
+
+            console.log ( Object.entries(mahasiswa) );
+            // [
+            // ["nama", "Eka"],
+            // ["umur", 19],
+            // ["jurusan", "Teknik Informatika"]
+            // ]
+            //Hasil akhir dari ketiga method berbentuk array.
+            //Khusus untuk Object.entries, hasilnya berbentuk array 2 dimensi karena harus menyimpan pasangan nama property dan juga nilainya.
+
+    </script>
+</body>
+</html>

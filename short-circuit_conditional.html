@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Logical Operator:
+        let user = "Rudi";
+        let password = "qwerty";
+
+        if ((user === "Admin") && (password === "qwerty")) {
+        console.log("Welcome, admin")
+        }
+
+        //Short-circuit = jika terdapat operator " && " dan kondisi pertama sudah bernilai false, maka kondisi kedua tidak akan dijalankan lagi.
+        //Short-circuit Conditional 1:
+        let user1;
+
+        user1 = "Rudi";
+        (user1 === "Admin") && console.log("Welcome, admin");
+
+        user1 = "Admin";
+        (user1 === "Admin") && console.log("Welcome, admin"); // Welcome, admin
+
+        //Short-circuit Conditional 2:
+        let user2 = "Admin";
+
+        (user2 === "Admin") ? console.log("Welcome, admin") : ""; // Welcome, admin
+        (user2 === "Admin") && console.log("Welcome, admin"); // Welcome, admin
+
+        //Short-circuit Conditional 3:
+        let user3 = "Admin";
+        let password3 = "qwerty";
+
+        (user3 === "Admin") && (password3 === "12345") && console.log("Welcome, admin");
+
+        (user3 === "Admin") && (password3 === "qwerty") && console.log("Welcome, admin");
+        // Welcome, admin
+    </script>
+</body>
+</html>
