@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--
+    mengakses class component dari functional component dan sebaliknya:
+    -->
+    <div id="root"></div>
+
+    <script src="js/react.development.js"></script>
+    <script src="js/react-dom.development.js"></script>
+    <script src="js/babel.js"></script>
+    <script type="text/babel">
+
+        class JudulReact extends React.Component { //dibuat menggunakan class,
+            render() {
+                return <h1>Sedang Belajar React</h1>;
+            }
+        }
+
+        const JudulJavaScript = () => <h1>Sedang Belajar JavaScript</h1>;//dibuat menggunakan function
+
+        const MyComponent = () => {
+            return (
+                <div>
+                    <JudulReact />
+                        <hr />
+                        <JudulJavaScript />
+                </div>
+            )
+        }
+
+        ReactDOM.render(<MyComponent />, document.getElementById('root'));
+    </script>
+</body>
+</html>

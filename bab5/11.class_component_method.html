@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--
+    penulisan property di dalam constructor:
+    -->
+    <div id="root"></div>
+
+    <script src="js/react.development.js"></script>
+    <script src="js/react-dom.development.js"></script>
+    <script src="js/babel.js"></script>
+    <script type="text/babel">
+        class MyComponent extends React.Component {
+            constructor() {
+                super(); //perintah agar constructor milik React.Component (yang menjadi parent class) juga ikut dijalankan.
+                this.judulReact = "Belajar React";
+            }
+
+            judulHurufKecil() { //method untuk mengembalikan versi huruf kecil dari property judulReact.
+                return this.judulReact.toLocaleLowerCase();
+            }
+
+            render() {
+                return (
+                    <React.Fragment>
+                        <h1>{this.judulReact}</h1>
+                        <hr />
+                        <p>Stt... lagi serius {this.judulReact.toLocaleLowerCase()}</p>
+                    </React.Fragment>
+                )
+            }
+        }
+
+        ReactDOM.render(<MyComponent />, document.getElementById('root'));
+    </script>
+</body>
+</html>

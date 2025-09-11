@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--
+    mengakses beberapa komponen dari dari method render() milik komponen lain:
+    -->
+    <div id="root"></div>
+
+    <script src="js/react.development.js"></script>
+    <script src="js/react-dom.development.js"></script>
+    <script src="js/babel.js"></script>
+    <script type="text/babel">
+
+        class JudulReact extends React.Component {
+            render() {
+                return <h1>Sedang Belajar React</h1>;
+            }
+        }
+        class JudulJavaScript extends React.Component {
+            render() {
+                return <h1>Sedang Belajar JavaScript</h1>;
+            }
+        }
+
+        class MyComponent extends React.Component {
+            render() {
+                return (
+                    <div>
+                        <JudulReact />
+                        <hr />
+                        <JudulJavaScript />
+                    </div>
+                )
+            }
+        };
+
+        ReactDOM.render(<MyComponent />, document.getElementById('root'));
+    </script>
+</body>
+</html>
