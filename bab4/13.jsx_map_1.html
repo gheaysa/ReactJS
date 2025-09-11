@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.js"></script>
+    <script type="text/babel">
+        //memproses nilai dalam bentuk array menggunakan method Array.map():
+        let kopis = ["Espresso","Cappuccino","Moccacino"];
+
+        const myElement1 = (
+            <ul>
+                {kopis.map(kopi => <li>{kopi}</li>)}
+            </ul>
+        );
+
+        //di tab console tampil pesan warning, karena perlu tambahan atribut key untuk setiap list saat membuat element berulang:
+        let minums = ["Espresso","Cappuccino","Moccacino"];
+
+        const myElement2 = (
+            <ul>
+                {minums.map((minum,i) => <li key={i}>{minum}</li>)}
+            </ul>
+        );
+
+        //Untuk list yang tidak terlalu banyak dan nilainya sudah unik, bisa dipakai:
+        let coffes = ["Espresso", "Cappuccino", "Moccacino"];
+
+        const myElement3 = (
+            <ul>
+                {coffes.map((coffe) => <li key={coffe}>{coffe}</li>)}
+            </ul>
+        );
+
+        const allElements = (
+            <React.Fragment>
+                {myElement1}
+                {myElement2}
+                {myElement3}
+            </React.Fragment>
+        );
+        ReactDOM.render(allElements, document.getElementById('root'));
+    </script>
+</body>
+</html>

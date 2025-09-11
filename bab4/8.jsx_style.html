@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.js"></script>
+    <script type="text/babel">
+        //Pakai memakai atribut style untuk menulis perintah CSS inline, tapi nilainya harus ditulis dalam bentuk object.
+        //Property CSS yg memiliki tanda hubung " - " harus dikonversi ke dalam format camelCase, ex: background-color menjadi backgroundColor.
+        const myElement = (
+            <h1 style={{ color: 'violet', backgroundColor: 'black' }}>Belajar React</h1>
+        );
+
+        ReactDOM.render(myElement, document.getElementById('root'));
+    </script>
+</body>
+</html>

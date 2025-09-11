@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.js"></script>
+    <script type="text/babel">
+        //percabangan kondisi dengan operator ternary/conditional operator: operator dengan karakter " : ? "
+        let nilai = 80;
+
+        const myElement =
+        <h1>{(nilai > 70) ? "Selamat, anda lolos": "Maaf, silahkan coba lagi"}</h1>;
+
+        ReactDOM.render(myElement, document.getElementById('root'));
+    </script>
+</body>
+</html>

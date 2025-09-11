@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.js"></script>
+    <script type="text/babel">
+        const myElement1 = <h1 class="judul">Belajar React</h1>; //error karena atribut class dan for menjadi keyword khusus di dalam JS.
+        const myElement2 = <h1 className="judul">Belajar React</h1>; //benar
+        
+        const myElement3 = (
+            <div>
+                <label for="username">Username: </label> {/*ini akan error*/}
+                <input type="text" name="username" id="username" />
+            </div>
+        );
+
+        const myElement4 = (
+            <div>
+                <label htmlFor="username">Username: </label> {/*benar*/}
+                <input type="text" name="username" id="username" />
+            </div>
+        );      
+
+        const myElement5 = (
+            <div>
+                <label for="username">Username: </label>
+                <input type="text" name="username" id="username" />
+            </div>
+        );
+
+        const allElements = (
+            <React.Fragment>
+                {myElement1}
+                {myElement2}
+                {myElement3}
+                {myElement4}
+                {myElement5}
+            </React.Fragment>
+        );
+        ReactDOM.render(allElements, document.getElementById('root'));
+    </script>
+</body>
+</html>
