@@ -31,7 +31,25 @@
         console.log( tambah(5, 10, 15, 20, 25, 30 ) ) // 105
 
         //Rest Parameter 3:
-        
+        //Nama array rest parameter tidak harus args
+        const tambah1 = (a, b, ...coba) => {
+            let total = 0;
+            for (const angka of coba) {
+                total += angka;
+            }
+        return total;
+        }
+
+        console.log( tambah1(3, 5, 7, 9) ) // 16
+
+        //Rest Parameter Desctructuring:
+        const arr1 = [10, 20, 30, 40, 50];
+        [a, b, ...sisa] = arr1; 
+
+        console.log(a); // 10
+        console.log(b); // 20
+        console.log(sisa); // [30, 40, 50] 
+        //variabel sisa berisi semua element arr1 mulai dari elment ke-3 dst, karena 2 elemen pertama sdh disimpan ke dalam variabel a dan b
     </script>
 </body>
 </html>

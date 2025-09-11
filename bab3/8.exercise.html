@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const myMenu = React.createElement('ul', {},
+            [
+                React.createElement('li', {key:'a'},
+                    React.createElement('a',
+                    {href:'https://id.wikipedia.org/wiki/Espresoa'}, 'Espresso')
+                ),
+                React.createElement('li', {key:'b'},
+                    React.createElement('a',
+                    {href:'https://id.wikipedia.org/wiki/Kapucinoa'}, 'Cappuccino')
+                ),
+                React.createElement('li', {key:'c'},
+                    React.createElement('a',
+                    {href:'https://id.wikipedia.org/wiki/Mokaa'}, 'Moccacino')
+                )
+            ]
+        );
+
+        ReactDOM.render(myMenu, document.getElementById('root'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses File React di CDN</title>
+</head>
+<body>
+    //... Alamat file CDN: 
+    //...file react.js (https://unpkg.com/react@17/umd/react.development.js) 
+    //...file react-dom.js (https://unpkg.com/react-dom@17/umd/react-dom.development.js)
+    <h1>Belajar React</h1>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"
+    crossorigin></script> //...crossorigin berfungsi agar web browser "tidak komplain" karena kita mengakses file di luar server dan bisa menampilkan pesan error yang sesuai.
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"
+    crossorigin></script>
+    script>
+       //... kode JavaScript + React disini
+    </script>
+</body>
+</html>

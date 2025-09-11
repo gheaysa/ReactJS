@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    //Nested Element: element HTML "bersarang", yaitu ada element di dalam element.
+    <h1>Belajar React</h1>
+
+    <div id="root"></div>
+
+    <script src="js/react.development.js"></script>
+    <script src="js/react-dom.development.js"></script>
+    <script>
+        const myMenu = React.createElement('ul', {},
+            [
+                React.createElement('li', {}, 'Espresso'),
+                React.createElement('li', {}, 'Cappuccino'),
+                React.createElement('li', {}, 'Moccacino')
+            ]
+        );
+
+        ReactDOM.render(myMenu, document.getElementById('root'));
+        //Ketika tab console dibuka, tampil pesan level warning, React butuh suatu tambahan optimasi ketika memproses data berulang seperti list.
+        //Dengan memberikan atribut key untuk setiap react element
+    </script>
+</body>
+</html>

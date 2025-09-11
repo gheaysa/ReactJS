@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Async dan await bisa dipakai sebagai alternatif untuk menjalankan promise. 
+        //Tidak perlu menggunakan then() dan catch() untuk memproses promise.
+        //Await Resolve: 
+        const getUser = () => {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve("Rudi"); //jika berhasil
+                    reject("Something wrong..."); //jika gagal
+                }, 2000)
+            })
+        }
+
+        const tryGetName = async () => {
+            let userName = await getUser(); //variabel userName akan menampung hasil dari fungsi getUser()
+            console.log(userName);
+        };
+
+        console.log("Start...");
+        tryGetName();
+        console.log("Finish")
+
+        //Await Reject:
+        const getUser1 = () => {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // resolve("Rudi");
+                    reject("Something wrong...");
+                }, 2000)
+            })
+        }
+
+        const tryGetName1 = async () => {
+            try {
+                let userName = await getUser1();
+                console.log(userName);
+            }
+            catch (error) {
+                console.log(error);
+            }
+        };
+
+        console.log("Start...");
+        tryGetName1();
+        console.log("Finish")
+    </script>
+</body>
+</html>

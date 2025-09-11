@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Method Array.forEach()
+        //Array Foreach:
+        let arr = [10,20,30,40];
+
+        arr.forEach( function(val, key) { //argumen val dan key
+            console.log(`Nilai array di index-${key} adalah ${val}`);
+        });
+
+        // Nilai array di index-0 adalah 10
+        // Nilai array di index-1 adalah 20
+        // Nilai array di index-2 adalah 30
+        // Nilai array di index-3 adalah 40
+
+        //Array Foreach Arrow:
+        //Membuat array arrKuadrat yang berasal dari nilai kuadrat setiap element array arr:
+        //let arr = [10,20,30,40];
+
+        arr.forEach(
+            (val, key) => console.log(`Nilai array di index-${key} adalah ${val}`)
+        );
+
+        //Array Foreach Kuadrat:
+        //let arr = [10,20,30,40];
+        arrKuadrat = [];
+
+        arr.forEach( (val) => arrKuadrat.push(val*val) );
+
+        console.log(arrKuadrat); // [100, 400, 900, 1600]
+
+        //Array Map:
+        //let arr = [10,20,30,40];
+        let arrKuadrat = arr.map( (val) => val*val ); //tampung hasil pemanggilan arr.map() ke dalam array arrKuadrat.
+
+        console.log(arrKuadrat); // [100, 400, 900, 1600]
+
+        //Array Map Object:
+        const mahasiswas = [ 
+            //konstanta mahasiswa berisi array dgn 3 buah elemen berbentuk object
+            //setiap object memiliki property nama, umur, jurusan
+            {
+                nama: "Eka",
+                umur: 19,
+                jurusan: "Teknik Informatika"
+            },
+            {
+                nama: "Lisa",
+                umur: 18,
+                jurusan: "Sistem Informasi"
+            },
+            {
+                nama: "Rudi",
+                umur: 19,
+                jurusan: "Teknik Elektro"
+            }
+        ];
+
+        const prosesMahasiswa = (mahasiswa) =>
+        `<p>${mahasiswa.nama} (${mahasiswa.umur}), ${mahasiswa.jurusan}</p>`;
+
+        const formatMahasiswas = mahasiswas.map(prosesMahasiswa); //berisi array baru hasil dari pemrosesan function mahasiswas.map(prosesMahasiswa).
+
+        console.log(formatMahasiswas);
+
+        // [
+        // "<p>Eka (19), Teknik Informatika</p>",
+        // "<p>Lisa (18), Sistem Informasi</p>",
+        // "<p>Rudi (19), Teknik Elektro</p>"
+        // ]
+    </script>
+</body>
+</html>

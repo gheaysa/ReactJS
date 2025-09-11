@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Promise : object yang menjanjikan suatu hasil di "masa depan".
+        //Dengan memakai promise, perintah akan ditunda dan baru diproses ketika datanya sudah tersedia.
+        //Promise Resolve:
+        //Function promise ini bisa menerima 2 buah argument, yakni resolve dan reject.
+        //Resolve: nilai saat promise berhasil.
+        const getUser = () => {
+            return new Promise((resolve) => { //mengembalikan promise object dengan perintah new Promise()
+                setTimeout(() => {
+                    resolve("Rudi");
+                }, 2000)
+            })
+        }
+
+        console.log("Start...");
+        getUser().then((userName) => console.log(userName));
+        console.log("Finish");
+
+        //Promise Reject:
+        //Reject: jika promise gagal.
+        const getUser1 = () => {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                //resolve("Rudi");
+                reject("Something wrong...");
+                }, 2000)
+            })
+        }
+
+        console.log("Start...");
+        getUser1()
+        .then((userName) => console.log(userName))
+        .catch((error) => console.log(error));
+        console.log("Finish");
+    </script>
+</body>
+</html>

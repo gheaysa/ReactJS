@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Belajar JavaScript (ES6)</h1>
+    <script>
+        //Var dan let:
+        var foo = "Belajar ECMAScript 6";
+        console.log(foo); // Belajar ECMAScript 6
+
+        foo = "React Uncover";
+        console.log(foo); // React Uncover
+
+        let bar = "Belajar ECMAScript 6";
+        console.log(bar); // Belajar ECMAScript 6
+
+        bar = "React Uncover";
+        console.log(bar); // React Uncover
+
+        //Var vs let scope 1:
+        {
+            var foo = "Belajar JavaScript";
+            let bar = "Belajar React";
+        }
+
+        console.log(foo); // Belajar JavaScript
+        console.log(bar); // Uncaught ReferenceError: bar is not defined
+    
+        //Var vs let scope 2:
+        var i = "Belajar JavaScript";
+
+        for (var i = 1; i <= 5; i++) {
+        console.log(i); // 1, 2, 3, 4, 5
+        }
+
+        console.log(i); // 6
+
+        //Var vs let scope 3:
+        let a = "Belajar JavaScript";
+
+        for (let a = 1; a <= 5; a++) {
+        console.log(a); // 1, 2, 3, 4, 5
+        }
+
+        console.log(a); // Belajar JavaScript
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //synchronous = memproses kode program secara berurutan dari perintah baris pertama, kedua, dst hingga selesai.
+        const getUser = () => "Rudi";
+
+        console.log("Start..."); // Start...
+        console.log(getUser()); // Rudi
+        console.log("Finish") // Finish
+
+        //asynchronous = memproses kode program secara tidak berurutan dan bisa melompati kode-kode tertentu. diperlukan karena ada data yang belum tersedia saat kode di eksekusi.
+        //asynchronous problem 1:
+        const getUser1 = () => {
+            setTimeout(() => "Rudi", 2000)
+        }
+
+        console.log("Start...");
+        console.log(getUser1()); //Hasilnya: undefined. karena di dalam deklarasi getUser(), fungsi setTimeout() baru mengembalikan string "Rudi" setelah 2 detik atau 2000 milidetik kemudian.
+        console.log("Finish")
+
+        //asynchronous problem 2:
+        const getUser2 = () => {
+            setTimeout(() => {
+                console.log("processing done!");
+                return "Rudi";
+            }, 2000)
+        }
+
+        console.log("Start...");
+        console.log(getUser2());
+        console.log("Finish")
+        //Teks "processing done!" tampil di baris 4.
+        //3 cara untuk memproses perintah asynchronous di JS : callback, promise, atau sync / await.
+    </script>
+</body>
+</html>
