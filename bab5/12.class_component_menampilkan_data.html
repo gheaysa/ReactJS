@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.js"></script>
+    <script type="text/babel">
+        const mahasiswa = //berisi 4 property
+        {
+            id: "01",
+            nama: "Eka",
+            jurusan: "Teknik Informatika",
+            pasFoto: "person.jpg"
+        };
+
+        class Mahasiswa extends React.Component { //membuat class component bernama Mahasiswa
+            render() { //Method render() dari class untuk mengembalikan struktur JSX yang mengakses setiap property dari object mahasiswa.
+                return (
+                    <figure>
+                        <img src={"../img/" + mahasiswa.pasFoto} alt={mahasiswa.nama} />
+                        <figcaption>{mahasiswa.nama} ({mahasiswa.jurusan})</figcaption>
+                    </figure>
+                )
+            }
+        }
+
+        ReactDOM.render(<Mahasiswa />, document.getElementById('root'));
+    </script>
+</body>
+</html>
